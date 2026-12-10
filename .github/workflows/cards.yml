@@ -1,0 +1,24 @@
+name: Cards do perfil
+
+# Gera os cards de estatísticas do GitHub dentro do próprio repositório (pasta profile-summary-card-output),
+# em vez de depender de um site externo que às vezes sai do ar.
+on:
+  schedule:
+    - cron: "0 9 * * *"          # todo dia, 06:00 de Brasília
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/cards.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}

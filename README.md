@@ -196,8 +196,8 @@ Nas automações também uso: expressões regulares, leitura de XML, OCR local, 
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=Neres73&show_icons=true&theme=tokyonight&hide_border=true"/>
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Neres73&layout=compact&theme=tokyonight&hide_border=true"/>
+  <img height="170" src="profile-summary-card-output/tokyonight/3-stats.svg" alt="Estatísticas do GitHub"/>
+  <img height="170" src="profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Repositórios por linguagem"/>
 </p>
 
 ---
