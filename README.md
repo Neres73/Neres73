@@ -15,11 +15,11 @@
 
 Trabalho no back-office da Manutenção do GPA: contas a pagar, notas fiscais de serviço (NFS-e), pedidos de compra no **Coupa**, ocorrências no **SAP** e chamados no **ServiceNow**, com contato direto com fornecedores.
 
-Boa parte dessa rotina é repetitiva. Quando identifico uma tarefa que a equipe faz na mão, item por item, eu transformo em uma automação em Python. Hoje várias delas rodam no dia a dia da área.
+Boa parte dessa rotina é repetitiva. Quando identifico uma tarefa que a equipe faz na mão, item por item, eu transformo em automação em Python. As principais viraram **aplicativos desktop com interface**, instalador e atualização automática, usados pela equipe e por gestores da área no dia a dia.
 
 - 🎓 Engenharia de Software na **FIAP** (2º ano · formatura em dez/2028)
-- 🌎 Inglês avançado
-- 🔎 Aberto a oportunidades de **estágio em desenvolvimento, automação, dados ou IA**
+- 🌎 Inglês intermediário (leitura técnica e escrita)
+- 🔎 Aberto a oportunidades de **estágio em automação de processos, desenvolvimento ou dados**
 
 ---
 
@@ -31,42 +31,54 @@ Boa parte dessa rotina é repetitiva. Quando identifico uma tarefa que a equipe 
 4. **Valido cada etapa**: a automação confere se a ação deu certo antes de seguir para o próximo item e separa o que falhou para reprocessar
 5. **Não guardo senha no código**: o login é feito uma vez à mão num perfil de navegador salvo, e os dados do ambiente ficam em `.env`
 6. **Deixo rastro de tudo**: relatório de cada execução com o que deu certo, o que falhou e por quê, mais print da tela no erro
-7. **Meço o tempo** da automação contra o processo manual
-8. **Uso IA (Claude)** como apoio para modelar a lógica, escrever e revisar o código
+7. **Transformo em aplicativo** quando a equipe vai usar: interface em partes simples, perguntas viram janelas, instalador portátil e atualização automática pela rede
+8. **Testo antes de entregar**: testes automatizados (pytest) para as regras e os casos que já deram erro
+9. **Meço o tempo** da automação contra o processo manual
+10. **Uso IA (Claude)** como apoio para modelar a lógica, escrever e revisar o código
 
 ---
 
-## 🧠 IA Generativa
+## 🏗️ Aplicativo principal
 
-### 🧾 [Assistente de PLU para NFS-e (com IA)](https://github.com/Neres73/extrator-notas-ia)
-Lê a nota fiscal de serviço em PDF, aplica a base de parâmetros fiscais e diz qual item de compra (PLU) usar em cada ordem de manutenção, preenchendo a planilha que a macro do SAP já usa. Na dúvida, não chuta: marca a linha com o motivo.
+### 🧾 [Correção de Pedidos](https://github.com/Neres73/extrator-notas-ia)
+Aplicativo que trata de ponta a ponta a fila de pagamentos de notas com pedido errado: da nota fiscal até o pedido corrigido, aceito e com o antigo cancelado.
 
-- Leitura por regras do código de serviço (LC 116) e das retenções federais, em vários layouts de prefeitura
-- **IA (Gemini ou Claude) como leitora de reserva** para notas que as regras não entendem, com resposta validada e sem nunca decidir o PLU sozinha
-- Regra fiscal: fornecedor + código de serviço + tributação da nota → PLU, e aviso antecipado do que daria **crítica no agendamento** do pagamento
-- Uso por planilha (dois cliques), **API FastAPI** e **formulário no n8n**
-- 47 testes automatizados, inclusive simulando a IA errando o formato ou fora do ar
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Neres73/extrator-notas-ia/main/docs/inicio.png" width="420" alt="Início do aplicativo Correção de Pedidos">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/Neres73/extrator-notas-ia/main/docs/corrigir.png" width="420" alt="Página Corrigir">
+</p>
 
-`Python` `Gemini / Claude API` `Engenharia de prompt` `Pydantic` `FastAPI` `n8n` `pypdf` `openpyxl` `pytest`
+- Lê a nota de **serviço** (código de serviço LC 116 + retenções federais) e de **material** (itens, conferindo quantidade × unitário e o total), inclusive **PDF escaneado**
+- Escolhe o PLU pela regra fiscal e **aprende com as notas já aprovadas** pela área fiscal; PLU recusado pelo SAP nunca é usado de novo
+- No **SAP**: acha a ordem antiga na ME2K, cria as ordens novas em massa, preenche e libera na IW32, confere o pedido gerado e dá o aceite na MIGO
+- No **Coupa**: cancela o pedido antigo e, para notas acima de R$ 10 mil, gera a requisição no próprio aplicativo
+- Acompanhamento: situação de cada ocorrência no NIX, histórico em **SQLite**, eficácia (quantas corrigidas foram agendadas) e análises
+- Cerca de 36 mil linhas e 190 testes automatizados
+
+Começou como um assistente que só sugeria o PLU de uma NFS-e, com IA de reserva (Gemini ou Claude), API FastAPI e fluxo no n8n (essa versão está no histórico do repositório).
+
+`Python` `CustomTkinter` `SQLite` `SAP GUI Scripting` `Playwright` `pypdf` `openpyxl` `pytest`
 
 ---
 
 ## 🤖 Automações (RPA)
 
 ### 📥 [Download de notas fiscais](https://github.com/Neres73/baixar_nota)
-Baixa em lote os PDFs das notas fiscais que a área precisa arquivar todo mês, a partir da planilha de ocorrências.
+Aplicativo que baixa em lote os PDFs das notas fiscais que a área precisa arquivar todo mês, a partir da planilha de ocorrências: dois passos e um botão.
 
 - Lê a planilha e encontra sozinha as colunas de nota e ocorrência pelo nome do cabeçalho (e pede confirmação antes de começar)
 - **No SAP**, consulta cada ocorrência via SAP GUI Scripting e captura o PDF gerado em segundo plano, sem depender de cliques na tela
 - O que não existe no SAP é buscado **no portal web** do sistema de notas com Playwright; antes de baixar, confere se o resultado na tela é mesmo a ocorrência buscada, para não salvar a nota errada
+- O que o portal não traz é procurado na **CV04N** do SAP, e cada PDF capturado é conferido pelo número da nota
 - Confere se cada arquivo é um PDF de verdade, compara a pasta com a planilha e reprocessa só o que faltou
 - Gera relatório em Excel colorido por status e mostra progresso com estimativa de término
 
 **Resultado:** tarefa de ~6 dias/mês dividida entre 2 pessoas passou a ser feita por 1, na metade do tempo.
-`Python` `SAP GUI Scripting (win32com)` `Playwright` `openpyxl`
+`Python` `CustomTkinter` `SAP GUI Scripting (win32com)` `Playwright` `openpyxl`
 
 ### 🧾 [Geração de pedidos no Coupa](https://github.com/Neres73/gerar_pedido)
-Lança requisições de compra no Coupa a partir da nota do fornecedor ou de uma planilha, uma requisição atrás da outra.
+Aplicativo que lança requisições de compra no Coupa a partir da nota do fornecedor ou de uma planilha, uma requisição atrás da outra. Hoje também roda dentro da Correção de Pedidos.
 
 - Lê a nota em vários formatos: **XML da NF-e**, texto ou PDF da DANFE (com regex) e até **PDF escaneado ou foto**, usando o OCR do próprio Windows
 - Distribui frete, ST e IPI entre os itens para as linhas fecharem exatamente no valor total da nota
@@ -75,25 +87,26 @@ Lança requisições de compra no Coupa a partir da nota do fornecedor ou de uma
 - Preenche cabeçalho, fornecedor, valores, centro de custo e conta; no fim, confere as linhas lançadas contra a nota
 - Dá para pausar, parar com segurança e continuar depois de onde parou
 
-**Resultado:** 3x mais rápido que o lançamento manual, com perfil pronto também para o fluxo de outra colega da equipe.
-`Python` `Playwright` `XML` `Regex` `OCR` `openpyxl`
+**Resultado:** 3x mais rápido que o lançamento manual (30 s por item contra 1 min 30 s).
+`Python` `CustomTkinter` `Playwright` `XML` `Regex` `OCR` `openpyxl`
 
 ### 🎫 [Fechamento de chamados no ServiceNow](https://github.com/Neres73/automacao_servicenow_chamados)
-Encerra em lote as ordens de serviço já atendidas, a partir da planilha preenchida com os dados do atendimento.
+Aplicativo que encerra em lote as ordens de serviço já atendidas, a partir da planilha online preenchida com os dados do atendimento.
 
 - Para cada chamado, localiza a tarefa, **confere se o técnico atribuído é o mesmo da planilha** e segue o fluxo de status até o encerramento
 - Preenche horários reais de início e fim, código de fechamento e quem validou
 - Confirma que cada mudança de status foi aceita pelo sistema antes de seguir (e tenta de novo se não foi)
+- Traz para a planilha as respostas novas do **Microsoft Forms** e só apaga do formulário o que foi confirmado na planilha
 - Grava o status de volta na planilha e gera relatório CSV com a lista de falhas
 
 **Resultado:** processo que era dividido pela equipe hoje é feito por 1 pessoa.
-`Python` `Playwright` `openpyxl`
+`Python` `CustomTkinter` `Playwright` `openpyxl`
 
 ### Outras automações no Coupa
 
 | Automação | O que faz |
 |-----------|-----------|
-| ✅ **[Aprovações](https://github.com/Neres73/Coupa_aprovacoes)** | Aprova requisições abaixo de R$ 10 mil |
+| ✅ **[Aprovações](https://github.com/Neres73/Coupa_aprovacoes)** | Aplicativo que aprova requisições abaixo de R$ 10 mil para dois gestores (200+ por dia, ~10 s cada contra 30 s à mão), com filtros editáveis e simulação |
 | 📦 **[Recebimento](https://github.com/Neres73/Coupa_recebimento)** | Faz o recebimento das requisições listadas na planilha |
 | ↩️ **[Estorno de recebimentos](https://github.com/Neres73/Coupa_estorno)** | Anula todos os recibos de cada pedido da planilha no histórico de recebimentos |
 | 🔁 **Troca de fornecedor** | Percorre todas as linhas da requisição (inclusive em várias páginas), troca o fornecedor indefinido pelo CNPJ correto e submete para aprovação |
@@ -111,6 +124,7 @@ Encerra em lote as ordens de serviço já atendidas, a partir da planilha preenc
 | Projeto | O que faz | Tech |
 |---------|-----------|------|
 | 📈 **Dashboard da fila de pagamentos** | Meu primeiro BI: acompanha as notas pendentes de pagamento da Manutenção com KPIs de valor e quantidade, aging, top fornecedores e status. Antes, a fila era acompanhada só em planilha | Power BI, Power Query |
+| 🎫 **Dashboard de chamados de manutenção** | Chamados do ServiceNow a partir de base SQL: volume, atendimento e detalhe por chamado | Power BI, Power Query, SQL |
 | 🔍 **Cruzamento de contrato com estoque de fornecedor** | Compara 3.277 itens de contrato com 697 descrições do estoque de um fornecedor. As descrições não batem palavra por palavra (abreviações, texto cortado), então usei fuzzy matching com regras de confiança por categoria e saída colorida por faixa de certeza | Python, RapidFuzz, openpyxl |
 
 ---
@@ -137,6 +151,9 @@ Encerra em lote as ordens de serviço já atendidas, a partir da planilha preenc
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
   <img src="https://img.shields.io/badge/Playwright-45ba4b?style=for-the-badge&logo=playwright&logoColor=white"/>
   <img src="https://img.shields.io/badge/SAP_GUI_Scripting-0FAAFF?style=for-the-badge&logo=sap&logoColor=white"/>
+  <img src="https://img.shields.io/badge/CustomTkinter-1F6FEB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white"/>
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white"/>
   <img src="https://img.shields.io/badge/Excel_|_openpyxl-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white"/>
   <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black"/>
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
@@ -144,7 +161,7 @@ Encerra em lote as ordens de serviço já atendidas, a partir da planilha preenc
 
 Nas automações também uso: expressões regulares, leitura de XML, OCR local, `win32com`/`pywinauto` para janelas do Windows, variáveis de ambiente (`.env`), logs e relatórios em Excel/CSV.
 
-**IA e APIs (projetos pessoais):**
+**IA e APIs (primeira versão do assistente de PLU):**
 
 <p>
   <img src="https://img.shields.io/badge/Gemini_API-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white"/>
