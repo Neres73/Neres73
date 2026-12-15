@@ -6,20 +6,20 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=2E75B6&center=true&vCenter=true&width=520&lines=Python+%2B+Playwright+%2B+SAP+GUI;Processo+manual+%E2%86%92+automa%C3%A7%C3%A3o;Automatize+o+que+%C3%A9+repetitivo" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=2E75B6&center=true&vCenter=true&width=520&lines=Python+%2B+Playwright+%2B+SAP+GUI;Processo+manual+%E2%86%92+automa%C3%A7%C3%A3o;Automatize+o+que+%C3%A9+repetitivo" alt="Typing SVG" />
 </p>
 
 ---
 
 ## 👨‍💻 Sobre mim
 
-Trabalho no back-office da Manutenção do GPA: contas a pagar, notas fiscais de serviço (NFS-e), pedidos de compra no **Coupa**, ocorrências no **SAP** e chamados no **ServiceNow**, com contato direto com fornecedores.
+Trabalho no back-office da Manutenção do GPA, na fila de pagamentos de fornecedores: trato notas fiscais de **serviço e de material** que travaram no pagamento, identifico o erro (impostos, valor, centro de custo) e gero o pedido corrigido. A rotina passa pelo **SAP**, pelo **Coupa** e pelo **ServiceNow**, e inclui o atendimento aos fornecedores por e-mail.
 
 Boa parte dessa rotina é repetitiva. Quando identifico uma tarefa que a equipe faz na mão, item por item, eu transformo em automação em Python. As principais viraram **aplicativos desktop com interface**, instalador e atualização automática, usados pela equipe e por gestores da área no dia a dia.
 
 - 🎓 Engenharia de Software na **FIAP** (2º ano · formatura em dez/2028)
 - 🌎 Inglês intermediário (leitura técnica e escrita)
-- 🔎 Aberto a oportunidades de **estágio em automação de processos, desenvolvimento ou dados**
+- 🔎 Aberto a oportunidades de **estágio em desenvolvimento back-end, automação de processos ou dados**
 
 ---
 
@@ -133,6 +133,7 @@ Aplicativo que encerra em lote as ordens de serviço já atendidas, a partir da 
 
 | Projeto | Descrição | Tech |
 |---------|-----------|------|
+| ☕ **[Tá Normal? — API](https://github.com/Neres73/tanormal-api)** | API REST que avisa o passageiro quantos minutos a viagem de metrô/CPTM deve atrasar, juntando o status oficial das linhas com relatos dos usuários. Fiz a API em Java: entidades, regras de negócio, endpoints REST e tratamento de erros, publicada no Render com Swagger — GS FIAP 2026, em grupo | Java 21, Spring Boot, JPA, Oracle, Docker |
 | 📡 **[Bateia](https://github.com/RafaellSantiagoMS/bateia-app)** | Plataforma de inteligência conversacional para o time comercial da TOTVS: transcrições de reuniões viram resumo, sinais de churn/up-sell e Índice de Trusted Advisor — GS FIAP 2026, em grupo | React, Vite |
 | 📉 **Regressão Linear + Streamlit** | Compara modelos de regressão (baseline, simples, múltipla e polinomial) por MAE, RMSE e R², com app interativo — em grupo | Python, Pandas, Streamlit |
 | 🧮 **[Dynamic Programming](https://github.com/Neres73/Dynamic-programming)** | Estação terrestre que recebe e processa alertas de queimadas, enchentes e deslizamentos captados por satélites, usando fila, pilha e busca binária recursiva — GS FIAP 2026, em grupo | Python |
@@ -181,14 +182,18 @@ Nas automações também uso: expressões regulares, leitura de XML, OCR local, 
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
   <img src="https://img.shields.io/badge/Oracle_SQL-F80000?style=for-the-badge&logo=oracle&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Scrum-6DB33F?style=for-the-badge&logo=scrumalliance&logoColor=white"/>
 </p>
 
-**Estudando agora:**
+**Estudando agora e próximos passos:**
 
 <p>
   <img src="https://img.shields.io/badge/Java_Back--End-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
   <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Scrum-6DB33F?style=for-the-badge&logo=scrumalliance&logoColor=white"/>
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white"/>
 </p>
 
 ---
